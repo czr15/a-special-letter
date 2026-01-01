@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给徐若萱的新年礼物</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            overflow: hidden;
+        }
+
+        /* 音乐提示层 */
+        #music-hint {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 1;
+            transition: opacity 0.5s;
+        }
+
+        .hint-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 90%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: popUp 0.5s ease-out;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .hint-box i {
+            font-size: 50px;
+            color: #ff6b8b;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hint-box h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .hint-box p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .hint-btn {
+            background: linear-gradient(135deg, #ff6b8b, #ff8e53);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: transform 0.3s;
+        }
+
+        .hint-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== 第一幕：星空礼物选择 ===== */
+        #scene-1 {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(135deg, #0c1445 0%, #1a237e 100%);
+            overflow: hidden;
+        }
+
+        /* 星空背景 */
+        .stars-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+        }
+
+        .star.small { width: 2px; height: 2px; }
+        .star.medium { width: 3px; height: 3px; }
+        .star.large { width: 4px; height: 4px; }
+
+        /* 月亮 */
+        .moon {
+            position: absolute;
+            top: 15%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: #f5f5f5;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 0 8px rgba(245, 245, 245, 0.1),
+                0 0 20px rgba(245, 245, 245, 0.2);
+            opacity: 0.6;
+        }
+
+        .moon-crater {
+            position: absolute;
+            background: #e0e0e0;
+            border-radius: 50%;
+        }
+
+        .moon-crater:nth-child(1) { top: 20px; left: 20px; width: 15px; height: 15px; }
+        .moon-crater:nth-child(2) { top: 40px; left: 50px; width: 10px; height: 10px; }
+        .moon-crater:nth-child(3) { top: 55px; left: 25px; width: 12px; height: 12px; }
+
+        /* 中央发光星星 */
+        .center-star {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin-bottom: 40px;
+            filter: drop-shadow(0 0 20px #FFD700) drop-shadow(0 0 40px #FFD700);
+            transition: filter 0.5s;
+            z-index: 10;
+        }
+
+        .center-star.dim {
+            filter: drop-shadow(0 0 5px #FFD700) drop-shadow(0 0 10px #FFD700);
+        }
+
+        .star-shape {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #FFD700;
+            clip-path: polygon(
+                50% 0%, 
+                61% 35%, 
+                98% 35%, 
+                68% 57%, 
+                79% 91%, 
+                50% 70%, 
+                21% 91%, 
+                32% 57%, 
+                2% 35%, 
+                39% 35%
+            );
+            animation: starGlow 2s infinite alternate;
+        }
+
+        @keyframes starGlow {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.1); opacity: 0.9; }
+        }
+
+        /* 周围黄光粒子 */
+        .glow-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .glow-particle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #FFD700 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.3;
+            filter: blur(2px);
+            animation: floatAround 15s linear infinite;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(360deg); }
+        }
+
+        /* 标题文字 */
+        .star-title {
+            font-size: 32px;
+            color: #FFD700;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 
+                0 0 10px #FFD700,
+                0 0 20px rgba(255, 215, 0, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        .star-title span {
+            color: #ffffff;
+            font-size: 24px;
+            display: block;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        /* 按钮 */
+        .star-buttons {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .star-btn {
+            padding: 18px 45px;
+            font-size: 20px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+            text-transform: uppercase;
+            min-width: 160px;
+        }
+
+        .star-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .star-btn:hover::before {
+            left: 100%;
+        }
+
+        .star-btn-accept {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            color: white;
+            border: 3px solid #2E7D32;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+        }
+
+        .star-btn-reject {
+            background: linear-gradient(135deg, #F44336, #E91E63);
+            color: white;
+            border: 3px solid #C2185B;
+            box-shadow: 0 0 20px rgba(244, 67, 54, 0.5);
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .star-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.4);
+        }
+
+        /* ===== 第二幕：墙上涂鸦展示 ===== */
+        #scene-2 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: none;
+            z-index: 90;
+            opacity: 0;
+            transition: opacity 1s;
+            overflow-y: auto;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            background: #f5e6ca; /* 黄白墙面 */
+            overflow: hidden;
+        }
+
+        /* 墙面纹理 */
+        .wall-texture {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, rgba(139, 69, 19, 0.05) 1px, transparent 1px),
+                linear-gradient(rgba(139, 69, 19, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.4;
+        }
+
+        /* 墙上文字 */
+        .wall-writing-container {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .wall-main-title {
+            font-size: 48px;
+            color: #5a3d2b;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'KaiTi', 'STKaiti', serif;
+            text-shadow: 
+                3px 3px 0 rgba(139, 69, 19, 0.2),
+                -1px -1px 0 rgba(255, 255, 255, 0.8);
+            background: linear-gradient(45deg, #8b4513, #a0522d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .wall-main-title::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4a76a, transparent);
+            transform: translateY(-50%);
+        }
+
+        .wall-letter-content {
+            font-size: 24px;
+            line-height: 1.8;
+            color: #5a3d2b;
+            text-align: center;
+            white-space: pre-line;
+            margin: 40px 0;
+            font-weight: 400;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            border-left: 8px solid #d4a76a;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+            font-family: 'KaiTi', 'STKaiti', serif;
+            position: relative;
+        }
+
+        .wall-letter-content::before {
+            content: '“';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 80px;
+            color: #d4a76a;
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .wall-signature {
+            text-align: right;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px dashed #d4a76a;
+        }
+
+        .wall-from-name {
+            font-size: 28px;
+            color: #8b4513;
+            font-style: italic;
+            margin-bottom: 8px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .wall-date {
+            font-size: 18px;
+            color: #a1887f;
+            font-weight: 300;
+        }
+
+        /* 墙上的猫 */
+        .wall-cat {
+            position: fixed;
+            bottom: 180px;
+            right: 10%;
+            width: 120px;
+            height: 100px;
+            z-index: 5;
+            animation: catRelax 8s ease-in-out infinite;
+        }
+
+        @keyframes catRelax {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(-1deg); }
+            50% { transform: translateY(0) rotate(0.5deg); }
+            75% { transform: translateY(-3px) rotate(-0.5deg); }
+        }
+
+        .cat-sitting {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(135deg, #696969, #808080);
+            border-radius: 40px 40px 20px 20px;
+            box-shadow: 
+                inset 0 -5px 10px rgba(105, 105, 105, 0.5),
+                0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cat-head {
+            position: absolute;
+            top: -25px;
+            left: 25px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #696969, #808080);
+            border-radius: 50%;
+            box-shadow: inset 0 -3px 8px rgba(105, 105, 105, 0.5);
+        }
+
+        .cat-ears {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5px;
+        }
+
+        .cat-ear {
+            width: 20px;
+            height: 25px;
+            background: #696969;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .cat-ear-left { transform: rotate(-20deg); }
+        .cat-ear-right { transform: rotate(20deg); }
+
+        .cat-tail {
+            position: absolute;
+            bottom: 15px;
+            left: -25px;
+            width: 40px;
+            height: 15px;
+            background: #808080;
+            border-radius: 0 15px 15px 0;
+            animation: tailWave 2s infinite;
+            transform-origin: left center;
+        }
+
+        @keyframes tailWave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            50% { transform: rotate(-5deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        /* 花草 */
+        .wall-plants {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .wall-plant {
+            position: absolute;
+            bottom: 0;
+            width: 30px;
+            height: 60px;
+            background: linear-gradient(to top, #2e8b57, #3cb371);
+            border-radius: 15px 15px 0 0;
+            animation: wallPlantSway 10s ease-in-out infinite;
+        }
+
+        .wall-plant::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 5px;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 50%;
+        }
+
+        .wall-plant::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: 5px;
+            width: 15px;
+            height: 15px;
+            background: #ffd700;
+            border-radius: 50%;
+        }
+
+        .wall-plant:nth-child(1) { left: 8%; animation-delay: 0s; height: 70px; }
+        .wall-plant:nth-child(2) { left: 20%; animation-delay: 1s; height: 90px; }
+        .wall-plant:nth-child(3) { left: 35%; animation-delay: 2s; height: 60px; }
+        .wall-plant:nth-child(4) { left: 50%; animation-delay: 3s; height: 80px; }
+        .wall-plant:nth-child(5) { left: 65%; animation-delay: 4s; height: 70px; }
+        .wall-plant:nth-child(6) { left: 80%; animation-delay: 5s; height: 100px; }
+        .wall-plant:nth-child(7) { left: 92%; animation-delay: 6s; height: 65px; }
+
+        @keyframes wallPlantSway {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(3px) rotate(1deg); }
+            50% { transform: translateX(-2px) rotate(-0.5deg); }
+            75% { transform: translateX(2px) rotate(0.5deg); }
+        }
+
+        /* 蝴蝶 */
+        .butterflies {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .butterfly {
+            position: absolute;
+            width: 40px;
+            height: 30px;
+            animation: butterflyFly 20s linear infinite;
+            opacity: 0.7;
+        }
+
+        .butterfly-wing {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(135deg, #ff69b4, #ffb6c1);
+            border-radius: 50% 50% 50% 0;
+            transform-origin: right center;
+            animation: butterflyFlap 0.5s infinite alternate;
+        }
+
+        .butterfly-wing.left {
+            left: 0;
+            transform: rotate(45deg);
+        }
+
+        .butterfly-wing.right {
+            right: 0;
+            transform: rotate(-45deg) scaleX(-1);
+        }
+
+        @keyframes butterflyFly {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 50px) rotate(10deg); }
+            50% { transform: translate(50px, 100px) rotate(-5deg); }
+            75% { transform: translate(150px, 30px) rotate(5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes butterflyFlap {
+            0% { transform: rotate(45deg); }
+            100% { transform: rotate(30deg); }
+        }
+
+        /* ===== 飘雪和爱心效果 ===== */
+        #snow-canvas, #hearts-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ===== 音乐控制 ===== */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #ff6b8b;
+        }
+
+        .music-control:hover {
+            transform: scale(1.15) rotate(15deg);
+            background: white;
+            box-shadow: 0 15px 30px rgba(255, 107, 139, 0.4);
+        }
+
+        .music-control i {
+            font-size: 28px;
+            color: #ff6b8b;
+        }
+
+        /* ===== 响应式设计 ===== */
+        @media (max-width: 768px) {
+            .star-title {
+                font-size: 24px;
+            }
+            
+            .star-title span {
+                font-size: 18px;
+            }
+            
+            .center-star {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .star-buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .star-btn {
+                padding: 16px 35px;
+                font-size: 18px;
+                min-width: 140px;
+            }
+            
+            #scene-2 {
+                padding: 20px 15px;
+            }
+            
+            .wall-main-title {
+                font-size: 32px;
+            }
+            
+            .wall-letter-content {
+                font-size: 18px;
+                padding: 20px;
+            }
+            
+            .wall-cat {
+                right: 5%;
+                width: 100px;
+                bottom: 150px;
+            }
+            
+            .music-control {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .hint-box {
+                padding: 30px 20px;
+            }
+            
+            .hint-box h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 音乐提示层 -->
+    <div id="music-hint">
+        <div class="hint-box">
+            <i class="fas fa-music"></i>
+            <h2>🎵 开启音乐体验</h2>
+            <p>点击下方按钮开启背景音乐</p>
+            <button class="hint-btn" id="enable-music-btn">
+                开启音乐并进入
+            </button>
+        </div>
+    </div>
+
+    <!-- 第一幕：星空礼物选择 -->
+    <div id="scene-1">
+        <!-- 星空背景 -->
+        <div class="stars-bg" id="stars-container"></div>
+        
+        <!-- 月亮 -->
+        <div class="moon">
+            <div class="moon-crater"></div>
+            <div class="moon-crater"></div>
+            <div class="moon-crater"></div>
+        </div>
+        
+        <!-- 中央发光星星 -->
+        <div class="center-star" id="center-star">
+            <div class="star-shape"></div>
+        </div>
+        
+        <!-- 周围黄光粒子 -->
+        <div class="glow-particles" id="glow-container"></div>
+        
+        <!-- 标题 -->
+        <div class="star-title">
+            给徐若萱的新年礼物
+            <span>是否接受</span>
+        </div>
+        
+        <!-- 按钮 -->
+        <div class="star-buttons">
+            <button class="star-btn star-btn-reject" id="reject-btn">拒 绝 😭</button>
+            <button class="star-btn star-btn-accept" id="accept-btn">接 受 🥰</button>
+        </div>
+    </div>
+
+    <!-- 第二幕：墙上涂鸦展示 -->
+    <div id="scene-2">
+        <!-- 墙面纹理 -->
+        <div class="wall-texture"></div>
+        
+        <!-- 蝴蝶 -->
+        <div class="butterflies" id="butterflies-container"></div>
+        
+        <!-- 花草 -->
+        <div class="wall-plants">
+            <div class="wall-plant"></div>
+            <div class="wall-plant"></div>
+            <div class="wall-plant"></div>
+            <div class="wall-plant"></div>
+            <div class="wall-plant"></div>
+            <div class="wall-plant"></div>
+            <div class="wall-plant"></div>
+        </div>
+        
+        <!-- 墙上的猫 -->
+        <div class="wall-cat">
+            <div class="cat-tail"></div>
+            <div class="cat-sitting"></div>
+            <div class="cat-head">
+                <div class="cat-ears">
+                    <div class="cat-ear cat-ear-left"></div>
+                    <div class="cat-ear cat-ear-right"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 墙上文字内容 -->
+        <div class="wall-writing-container">
+            <div class="wall-main-title">给徐若萱的一封信</div>
+            
+            <div class="wall-letter-content">
+亲爱的萱萱：
+
+新年快乐！🎉
+
+在这个特别的日子里，
+我想对你说……
+希望我们的友谊像这墙上的涂鸦，
+即使时间流逝，也依然鲜艳。
+
+愿新的一年里，
+你依旧笑靥如花，
+每一天都充满阳光和温暖。
+
+永远的朋友 💖
+            </div>
+            
+            <div class="wall-signature">
+                <div class="wall-from-name">你的朋友</div>
+                <div class="wall-date">2026年1月1日</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音乐控制 -->
+    <div class="music-control" id="music-control">
+        <i class="fas fa-pause"></i>
+    </div>
+
+    <!-- 背景音乐 -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2021/10/25/audio_c4c7d8c2f5.mp3?filename=a-thousand-years-piano-version-115571.mp3" type="audio/mpeg">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_bb5c1cc43d.mp3?filename=acoustic-guitar-amp-piano-123235.mp3" type="audio/mpeg">
+        <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_2f01c5e66a.mp3?filename=happy-ukulele-123229.mp3" type="audio/mpeg">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-memories-128.mp3" type="audio/mpeg">
+        <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Tours/Enthusiast/Tours_-_01_-_Enthusiast.mp3" type="audio/mpeg">
+        您的浏览器不支持音频播放
+    </audio>
+
+    <script>
+        // ========== 星空生成 ==========
+        function createStars() {
+            const container = document.getElementById('stars-container');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                const size = Math.random();
+                
+                if (size < 0.3) star.className = 'star small';
+                else if (size < 0.6) star.className = 'star medium';
+                else star.className = 'star large';
+                
+                star.style.cssText = `
+                    top: ${Math.random() * 100}%;
+                    left: ${Math.random() * 100}%;
+                    animation: ${Math.random() * 3 + 2}s twinkle infinite alternate;
+                    opacity: ${Math.random() * 0.5 + 0.3};
+                `;
+                
+                container.appendChild(star);
+            }
+            
+            // 添加闪烁动画
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes twinkle {
+                    0% { opacity: 0.3; }
+                    100% { opacity: 0.8; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // ========== 黄光粒子生成 ==========
+        function createGlowParticles() {
+            const container = document.getElementById('glow-container');
+            const particleCount = 15;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'glow-particle';
+                
+                particle.style.cssText = `
+                    --tx: ${Math.random() * 200 - 100}px;
+                    --ty: ${Math.random() * 200 - 100}px;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    animation-delay: ${Math.random() * 5}s;
+                    animation-duration: ${Math.random() * 10 + 10}s;
+                `;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // ========== 蝴蝶生成 ==========
+        function createButterflies() {
+            const container = document.getElementById('butterflies-container');
+            const butterflyCount = 5;
+            
+            for (let i = 0; i < butterflyCount; i++) {
+                const butterfly = document.createElement('div');
+                butterfly.className = 'butterfly';
+                
+                const leftWing = document.createElement('div');
+                leftWing.className = 'butterfly-wing left';
+                
+                const rightWing = document.createElement('div');
+                rightWing.className = 'butterfly-wing right';
+                
+                butterfly.appendChild(leftWing);
+                butterfly.appendChild(rightWing);
+                
+                butterfly.style.cssText = `
+                    top: ${Math.random() * 80 + 10}%;
+                    left: ${Math.random() * 80 + 10}%;
+                    animation-delay: ${Math.random() * 5}s;
+                    animation-duration: ${Math.random() * 15 + 15}s;
+                `;
+                
+                container.appendChild(butterfly);
+            }
+        }
+
+        // ========== 页面元素 ==========
+        const musicHint = document.getElementById('music-hint');
+        const scene1 = document.getElementById('scene-1');
+        const scene2 = document.getElementById('scene-2');
+        const acceptBtn = document.getElementById('accept-btn');
+        const rejectBtn = document.getElementById('reject-btn');
+        const musicControl = document.getElementById('music-control');
+        const bgMusic = document.getElementById('bg-music');
+        const musicIcon = musicControl.querySelector('i');
+        const enableMusicBtn = document.getElementById('enable-music-btn');
+        const centerStar = document.getElementById('center-star');
+
+        // 音乐状态
+        let musicPlaying = false;
+        let musicInitialized = false;
+
+        // 1. 页面加载初始化
+        window.addEventListener('load', () => {
+            // 创建特效
+            createStars();
+            createGlowParticles();
+            
+            // 设置音乐
+            bgMusic.volume = 0.4;
+            bgMusic.muted = true;
+            
+            const playPromise = bgMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    console.log('音乐静音自动播放成功');
+                    musicInitialized = true;
+                    
+                    // 检查是否已经同意开启音乐
+                    const musicEnabled = localStorage.getItem('musicEnabled');
+                    if (musicEnabled === 'true') {
+                        skipMusicHint();
+                    }
+                }).catch(error => {
+                    console.log('静音自动播放失败:', error);
+                });
+            }
+        });
+
+        // 2. 用户点击"开启音乐"按钮
+        enableMusicBtn.addEventListener('click', () => {
+            console.log('用户点击开启音乐');
+            
+            bgMusic.muted = false;
+            musicPlaying = true;
+            musicIcon.className = 'fas fa-pause';
+            
+            localStorage.setItem('musicEnabled', 'true');
+            
+            musicHint.style.opacity = '0';
+            setTimeout(() => {
+                musicHint.style.display = 'none';
+                scene1.style.display = 'flex';
+                
+                if (!/iPad|iPhone|iPod/.test(navigator.userAgent)) {
+                    bgMusic.play().then(() => {
+                        console.log('音乐正常播放');
+                    });
+                }
+            }, 500);
+        });
+
+        // 跳过音乐提示
+        function skipMusicHint() {
+            musicHint.style.display = 'none';
+            scene1.style.display = 'flex';
+            bgMusic.muted = false;
+            musicPlaying = true;
+            musicIcon.className = 'fas fa-pause';
+        }
+
+        // 3. 音乐控制按钮
+        musicControl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicIcon.className = 'fas fa-play';
+            } else {
+                bgMusic.play().then(() => {
+        
